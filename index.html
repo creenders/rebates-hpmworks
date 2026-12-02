@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w/cfHwDUjbEmd7kCii5LqmuK1LOM4Gi/xwk4aXYsjxg=' 'sha256-HLS1rKX+02tF9GvcEoHVQ5XFvHN+Dlsi64+Dy//4UAo='; style-src 'unsafe-inline'; connect-src https://ahpzkpglhrrhpwzvinkr.supabase.co; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Heritage">
+<meta property="og:title" content="A working page">
+<meta property="og:description" content="Move the numbers and see.">
+<meta property="og:url" content="https://rebates.hpmworks.com/">
+<meta property="og:image" content="https://rebates.hpmworks.com/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Heritage: A working page">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" type="image/png" href="icon.png">
+<title>Heritage</title>
+</head>
+<body>
+<p id="m" style="font:17px 'Segoe UI',system-ui,sans-serif;margin:20vh 24px">Opening</p>
+<noscript><p style="font:17px 'Segoe UI',system-ui,sans-serif;margin:0 24px">This page needs JavaScript turned on.</p></noscript>
+<script>(function(){
+var C={"api": "https://ahpzkpglhrrhpwzvinkr.supabase.co/rest/v1/rpc", "key": "sb_publishable_HTbPKn1austJfZ2NMuNctw_9WoRF8f7"},B=document.getElementById('m');
+function say(t){B.textContent=t}
+var m=/^#t=([A-Za-z0-9_-]{43})$/.exec(location.hash);
+if(!m){say('Nothing here. Open the link you were sent.');return}
+if(!(window.crypto&&crypto.subtle)){say('This browser is too old to open the page.');return}
+var hash;
+function rpc(name,body){var h={'Content-Type':'application/json'};if(C.key)h.apikey=C.key;body.p_token_hash=hash;
+return fetch(C.api+'/'+name,{method:'POST',headers:h,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j&&j.message||'failed');return j})})}
+function link(c,p){
+var w=document.createTreeWalker(document.body,4),n,at;
+while((n=w.nextNode())){if(/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))continue;at=n.data.indexOf(p.name);if(at<0)continue;
+var mid=n.splitText(at);mid.splitText(p.name.length);
+var a=document.createElement('a');a.href='#';mid.parentNode.replaceChild(a,mid);a.appendChild(mid);
+a.addEventListener('click',function(e){if(a.getAttribute('download'))return;e.preventDefault();if(a.busy)return;a.busy=1;
+rpc('quiet_portal_paper',{p_card_id:c.id,p_paper_id:p.id}).then(function(r){var s=atob(r.data_base64),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);
+var f=document.createElement('a');f.href=URL.createObjectURL(new Blob([u],{type:r.media_type}));f.download=p.name;document.body.appendChild(f);f.click();f.remove();a.busy=0}).catch(function(){a.busy=0})});
+return}}
+crypto.subtle.digest('SHA-256',new TextEncoder().encode(m[1])).then(function(b){hash=Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');return rpc('quiet_portal_open',{})}).then(function(s){
+var c=(s.cards||[]).filter(function(x){return typeof x.page==='string'})[0];if(!c)throw new Error('Link unavailable');
+document.open();document.write(c.page);document.close();
+(c.papers||[]).forEach(function(p){link(c,p)});
+}).catch(function(e){say(e.message==='Link unavailable'?"This link isn't working any more. Ask for a new one.":"It didn't open. Try the link again in a minute.")})
+})();</script>
+</body>
+</html>
